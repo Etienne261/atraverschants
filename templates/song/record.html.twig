@@ -1,11 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Enregistrer -
-	{{ parent() }}
-{% endblock %}
+{% block title %}Enregistrer – {{ parent() }}{% endblock %}
+{% block meta_robots %}noindex, nofollow{% endblock %}
 
 {% block body %}
-
 	<h1 class="text-center my-4">S'ENREGISTRER</h1>
 	<section class="row m-4 px-4">
 		<video id="gum" playsinline autoplay muted></video>
@@ -23,7 +21,7 @@
 			<select id="codecPreferences" disabled></select>
 		</div>
 		<div>
-			<h4>options de contraintes de flux multimédia</h4>
+			<h4>Options de contraintes de flux multimédia</h4>
 			<p>Echo cancellation:
 				<input type="checkbox" id="echoCancellation"></p>
 		</div>
@@ -31,14 +29,10 @@
 		<div>
 			<span id="errorMsg"></span>
 		</div>
-
-		{# <a href="https://github.com/webrtc/samples/tree/gh-pages/src/content/getusermedia/record" title="View source for this page on GitHub" id="viewSource">View source on GitHub</a> #}
-
 	</section>
-	{% block javascripts %}
-		<!-- include adapter for srcObject shim -->
-		<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
-		<script src="{{ asset('js/main.js') }}" async></script>
-		<script src="../../../js/lib/ga.js"></script>
-	{% endblock %}
+{% endblock %}
+
+{% block javascripts %}
+	<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
+	<script src="{{ asset('js/main.js') }}?v=20261121" async></script>
 {% endblock %}

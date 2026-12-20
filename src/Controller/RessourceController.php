@@ -2,108 +2,109 @@
 
 namespace App\Controller;
 
+use App\Entity\Files;
+use App\Entity\Resource;
+use App\Form\ResourceType;
+use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
-use App\Form\ResourceType;
-use App\Entity\Resource;
-use App\Entity\Song;
-use Symfony\Component\HttpFoundation\Request; /*pour importer la classe request de symfony */
-use Doctrine\Persistence\ManagerRegistry;
-use App\Entity\Files;
 
 /**
  * @Route("/ressource")
  */
 class RessourceController extends AbstractController
 {
+    private const ALLOWED_FILE_EXTENSIONS = ['pdf', 'mp3', 'wav', 'ogg', 'webm', 'm4a', 'jpg', 'jpeg', 'png', 'webp', 'txt'];
+    private const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024;
+
     /**
      * @Route("/", name="ressource_index", methods={"GET"})
      */
     public function index(ManagerRegistry $doctrine): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
         $repository = $doctrine->getRepository(Resource::class);
         $resources = $repository->findAll();
         return $this->render('ressource/index.html.twig', ['resources' => $resources]);
     }
 
     /**
-     * @Route("/ajouter", name="ressource_add" , methods={"GET","POST"})
+     * @Route("/ajouter", name="ressource_add", methods={"GET","POST"})
      */
     public function add(ManagerRegistry $doctrine, Request $request): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
         $em = $doctrine->getManager();
         $resource = new Resource();
-        $form = $this->createForm(ResourceType::class, $resource);/*pour hydrater l'objet, le formulaire hydrate le projet*/
+        $form = $this->createForm(ResourceType::class, $resource);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            //enregistrer en bdd
-            //On récupère les images transmises
-            $files = $form->get('files')->getData();
-            //On boucle sur les images
+            $files = $form->get('files')->getData() ?? [];
             foreach ($files as $file) {
-                //On génère un nouveau nom de fichier
-                $fichier = md5(uniqid()) . '.' . $file->guessExtension();
-                //On copie le fichier dans le dossier uploads
-                $file->move(
-                    //la destination
-                    $this->getParameter('files_directory'),
-                    $fichier
-                );
-                //On stocke l'image(son nom) dans la bdd
+                $ext = strtolower((string) $file->guessExtension());
+                if (!in_array($ext, self::ALLOWED_FILE_EXTENSIONS, true) || $file->getSize() > self::MAX_FILE_SIZE_BYTES) {
+                    continue;
+                }
+                $fichier = bin2hex(random_bytes(16)) . '.' . $ext;
+                $file->move($this->getParameter('files_directory'), $fichier);
                 $img = new Files();
                 $img->setName($fichier);
                 $resource->addFile($img);
             }
-            // ... persist the $product variable or any other work
             $em->persist($resource);
             $em->flush();
             return $this->redirectToRoute('ressource_index');
         }
-        return $this->render('ressource/add.html.twig', ['formresource' => $form->createview()]);
+        return $this->render('ressource/add.html.twig', ['formresource' => $form->createView()]);
     }
+
     /**
      * @Route("/{id}", name="ressource_show", methods={"GET"}, requirements={"id":"\d+"})
      */
-    public function show($id, ManagerRegistry $doctrine): Response
+    public function show(int $id, ManagerRegistry $doctrine): Response
     {
-        $repository = $doctrine->getRepository(Resource::class);
-        $resource = $repository->find($id);
-        $songName = $resource->getSong()->getName();
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
+        $resource = $doctrine->getRepository(Resource::class)->find($id);
+        if (!$resource) {
+            throw $this->createNotFoundException('Ressource introuvable.');
+        }
         return $this->render('ressource/show.html.twig', ['resource' => $resource]);
     }
-    
 
     /**
      * @Route("/{id}/editer", name="ressource_edit", methods={"GET","POST"}, requirements={"id":"\d+"})
      */
-    public function edit($id, ManagerRegistry $doctrine, Request $request): Response
+    public function edit(int $id, ManagerRegistry $doctrine, Request $request): Response
     {
-        $repository = $doctrine->getRepository(Resource::class);/* on récupère le repository, les données*/
-        $em = $doctrine->getManager();/*on récupère l'entitymanager qui nous sert pour ajouter,editer,ou supprimer */
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
+        $repository = $doctrine->getRepository(Resource::class);
+        $em = $doctrine->getManager();
         $resource = $repository->find($id);
-        $form = $this->createForm(ResourceType::class, $resource);/*pour hydrater l'objet*/
+        if (!$resource) {
+            throw $this->createNotFoundException('Ressource introuvable.');
+        }
+
+        $form = $this->createForm(ResourceType::class, $resource);
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
-            //enregistrer en bdd
-            //On récupère les images transmises
-            $files = $form->get('files')->getData();
-            //On boucle sur les images
+            $files = $form->get('files')->getData() ?? [];
             foreach ($files as $file) {
-                //On génère un nouveau nom de fichier
-                $fichier = md5(uniqid()) . '.' . $file->guessExtension();
-                //On copie le fichier dans le dossier uploads
-                $file->move(
-                    //la destination
-                    $this->getParameter('files_directory'),
-                    $fichier
-                );
-                //On stocke l'image(son nom) dans la bdd
+                $ext = strtolower((string) $file->guessExtension());
+                if (!in_array($ext, self::ALLOWED_FILE_EXTENSIONS, true) || $file->getSize() > self::MAX_FILE_SIZE_BYTES) {
+                    continue;
+                }
+                $fichier = bin2hex(random_bytes(16)) . '.' . $ext;
+                $file->move($this->getParameter('files_directory'), $fichier);
                 $img = new Files();
                 $img->setName($fichier);
                 $resource->addFile($img);
             }
-            // ... persist the $product variable or any other work
             $em->persist($resource);
             $em->flush();
             return $this->redirectToRoute('ressource_show', ['id' => $id]);
@@ -112,14 +113,15 @@ class RessourceController extends AbstractController
         return $this->render('ressource/edit.html.twig', ['formresource' => $form->createView()]);
     }
 
-
     /**
      * @Route("/{id}/supprimer", name="ressource_delete", requirements={"id":"\d+"})
      */
-    public function delete($id, ManagerRegistry $doctrine): Response
+    public function delete(int $id, ManagerRegistry $doctrine): Response
     {
-        $repository = $doctrine->getRepository(Resource::class);/* on récupère le repository, les données*/
-        $em = $doctrine->getManager();/*on récupère l'entitymanager qui nous sert pour ajouter,editer,ou supprimer */
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
+        $repository = $doctrine->getRepository(Resource::class);
+        $em = $doctrine->getManager();
         $post = $repository->find($id);
         if (!$post) {
             return $this->redirectToRoute('ressource_index');
@@ -130,12 +132,12 @@ class RessourceController extends AbstractController
     }
 
     /**
-     * @Route("/enregistrer", name="ressource_record")
+     * @Route("/enregistrer", name="ressource_record", methods={"GET"})
      */
     public function record(): Response
     {
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
         return $this->render('song/record.html.twig');
     }
-
-
 }

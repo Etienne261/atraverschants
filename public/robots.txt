@@ -1,0 +1,20 @@
+# robots.txt pour atraverschants74270.cheapo.fr
+
+User-agent: *
+Allow: /
+
+# Espace membre, authentification et routes privées
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /verify/
+Disallow: /users
+Disallow: /admin
+Disallow: /chansons
+Disallow: /ressource
+Disallow: /pay
+Disallow: /blog/ajouter
+Disallow: /blog/supprimer/
+
+# Sitemap
+Sitemap: https://atraverschants74270.cheapo.fr/sitemap.xml

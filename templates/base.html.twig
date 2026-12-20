@@ -1,29 +1,94 @@
-<html>
+<!DOCTYPE html>
+<html lang="fr">
 	<head>
 		<meta charset="UTF-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=chrome">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<meta name="description" content="« atraverschants.fr » est un site internet pour une chorale mixte 4 voix (Basse, Ténor, Alto, Soprano) et chœur d'enfants basée à Frangy, charmant village de Haute-Savoie en France.La priorité de ce site est portée sur la sociabilité et la convivialité que la chorale a comme valeurs. Ce n’est pas seulement un blog, mais aussi la fonctionnalité de s’enregistrer si le choriste ne peut être présent. Les enregistrements seront récupérés par le chef de chœur pour être mixés avec ceux des répétitions physiques. La consultation des partitions, des paroles, de la musique, des enregistrements par voix sera disponible après inscription. Une boutique avec divers articles sera disponible. Le programme est varié : chants profanes et sacrés. Cette chorale adhère à l’association nationale « À Cœur Joie ». Venez découvrir cette chorale au grand chœur !">
-		<meta property="og:url" content="http://atc74chorale.canalblog.com/">
-		<meta property="og:image" content="">
-		<title>
-			{% block title %}
-				{{siteName}}
-			{% endblock %}
-		</title>
-		<link rel="shortcut icon" href="{{ asset('img/favicon_atraverschant.svg') }}" type="image/x-icon">
+		{% set page_title %}{% block title %}{{ siteName }}{% endblock %}{% endset %}
+		{% set page_description %}{% block meta_description %}Chorale mixte 4 voix (soprano, alto, ténor, basse) et chœur d'enfants À Travers Chants à Frangy (74270, Haute-Savoie). Répétitions, concerts et répertoire.{% endblock %}{% endset %}
+		{% set page_robots %}{% block meta_robots %}index, follow{% endblock %}{% endset %}
+		{% set canonical_url = 'https://atraverschants74270.cheapo.fr' ~ app.request.pathInfo %}
+
+		<title>{{ page_title }}</title>
+		<meta name="description" content="{{ page_description }}">
+		<meta name="robots" content="{{ page_robots|trim }}">
+		{% if 'noindex' not in page_robots %}
+		<link rel="canonical" href="{{ canonical_url }}">
+		{% endif %}
+
+		<!-- Open Graph -->
+		<meta property="og:locale" content="fr_FR">
+		<meta property="og:site_name" content="Chorale À Travers Chants – Frangy">
+		<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+		<meta property="og:title" content="{{ page_title }}">
+		<meta property="og:description" content="{{ page_description }}">
+		<meta property="og:url" content="{{ canonical_url }}">
+		<meta property="og:image" content="https://atraverschants74270.cheapo.fr/img/logo.png">
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="{{ page_title }}">
+		<meta name="twitter:description" content="{{ page_description }}">
+		<meta name="twitter:image" content="https://atraverschants74270.cheapo.fr/img/logo.png">
+
+		{% if 'noindex' not in page_robots %}
+		<!-- Données structurées JSON-LD -->
+		<script type="application/ld+json">
+		{
+			"@context": "https://schema.org",
+			"@graph": [
+				{
+					"@type": "MusicGroup",
+					"@id": "https://atraverschants74270.cheapo.fr/#chorale",
+					"name": "Chorale À Travers Chants",
+					"url": "https://atraverschants74270.cheapo.fr/",
+					"logo": "https://atraverschants74270.cheapo.fr/img/logo.png",
+					"image": "https://atraverschants74270.cheapo.fr/img/chorale.jpg",
+					"description": "Chorale mixte 4 voix (soprano, alto, ténor, basse) et chœur d'enfants basée à Frangy (74270, Haute-Savoie), affiliée à l'association nationale À Cœur Joie.",
+					"genre": ["Chant choral", "Classique", "Variété française", "Chants sacrés et profanes"],
+					"location": {
+						"@type": "Place",
+						"name": "Ancienne école primaire de Frangy",
+						"address": {
+							"@type": "PostalAddress",
+							"streetAddress": "Rue du Grand Pont",
+							"postalCode": "74270",
+							"addressLocality": "Frangy",
+							"addressRegion": "Haute-Savoie",
+							"addressCountry": "FR"
+						}
+					},
+					"sameAs": [
+						"https://fr-fr.facebook.com/AtraversChantsFrangy74/",
+						"https://www.youtube.com/watch?v=WbiqPU6J6bY"
+					]
+				},
+				{
+					"@type": "WebSite",
+					"@id": "https://atraverschants74270.cheapo.fr/#website",
+					"url": "https://atraverschants74270.cheapo.fr/",
+					"name": "Chorale À Travers Chants – Frangy (74270)",
+					"inLanguage": "fr-FR",
+					"publisher": { "@id": "https://atraverschants74270.cheapo.fr/#chorale" }
+				}
+			]
+		}
+		</script>
+		{% endif %}
+
+		<link rel="shortcut icon" href="{{ asset('img/favicon_atraverschant.svg') }}" type="image/svg+xml">
 		<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-		<link href="{{ asset('css/style.css') }}" rel="stylesheet">
-		<link href="{{ asset('css/variable.css') }}" rel="stylesheet">
+		<link href="{{ asset('css/style.css') }}?v=20261121" rel="stylesheet">
+		<link href="{{ asset('css/variable.css') }}?v=20261121" rel="stylesheet">
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer"/>
-                
 	</head>
 	<body>
 		{{ include('_header.html.twig') }}
-		{% block body %}{% endblock %}
+		<main>
+			{% block body %}{% endblock %}
+		</main>
 		{{ include('_footer.html.twig') }}
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+		<script src="{{ asset('js/scripts.js') }}?v=20261121"></script>
+		{% block javascripts %}{% endblock %}
 	</body>
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-	<script src="{{ asset('js/scripts.js') }}"></script>
-
 </html>

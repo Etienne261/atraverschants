@@ -1,9 +1,18 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Tarifs - {{ parent() }}{% endblock %}
+{% block title %}Tarifs d'adhésion – Chorale {{ parent() }} Frangy{% endblock %}
+{% block meta_description %}Consultez les tarifs annuels d'adhésion à la chorale À Travers Chants à Frangy (74270) : adultes, enfants et tarif couple.{% endblock %}
 
 {% block body %}
 <h1 class="text-center my-4">TARIFS</h1>
+
+	<section class="row m-4 px-4">
+		<div class="text col-12 my-2">
+			<p class="mx-2 py-2 text-center">
+				La cotisation annuelle à l'association <strong>À Travers Chants</strong> de Frangy (74270, Haute-Savoie) couvre l'ensemble de la saison chorale : les répétitions hebdomadaires dirigées par nos chefs de chœur, l'accès aux partitions et enregistrements de travail par pupitre, ainsi que l'affiliation au mouvement national <strong>À Cœur Joie</strong>.
+			</p>
+		</div>
+	</section>
 
 	<section class="tarif1 row m-4 px-4">
 		<a href="{{ path('pay_index') }}" class="col-12 my-4 btn">
@@ -22,6 +31,18 @@
 			<p class="fstg d-flex justify-content-start">COUPLE</p>
 			<p class="fsttg d-flex justify-content-end">80€/pers</p>
 		</a>
+	</section>
+
+	<section class="row m-4 px-4">
+		<div class="text col-12 my-4">
+			<h2 class="text-center my-3">Informations pratiques sur l'adhésion</h2>
+			<p class="mx-2 py-2">
+				Envie d'essayer avant de vous inscrire ? Vous pouvez venir découvrir le <a href="{{ path('app_adult') }}">chœur d'adultes</a> (le lundi de 20h15 à 22h15) ou le <a href="{{ path('app_children') }}">chœur d'enfants</a> (le mardi de 17h00 à 18h30) à l'ancienne école primaire, rue du Grand Pont à Frangy. Aucune connaissance du solfège n'est requise pour chanter avec nous.
+			</p>
+			<p class="mx-2 py-2">
+				Pour toute question sur l'inscription, les modalités de règlement ou les répétitions d'essai, n'hésitez pas à nous écrire via la <a href="{{ path('contact_index') }}">page contact</a>.
+			</p>
+		</div>
 	</section>
 
 {% endblock %}

@@ -1,0 +1,33 @@
+Options -Indexes
+
+# Bloquer l'accès direct aux fichiers cachés (.env, .git, etc.) et sensibles
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|docker-compose.*\.yml|symfony\.lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order Allow,Deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Bloquer tout accès direct aux répertoires internes Symfony
+    RewriteRule ^(bin|config|migrations|node_modules|src|templates|tests|translations|var|vendor)(/|$) - [F,L]
+
+    # Réécrire les requêtes publiques vers /public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ /public/$1 [L]
+</IfModule>
