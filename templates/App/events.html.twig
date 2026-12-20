@@ -1,34 +1,57 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Évènements et Concerts à Frangy – {{ parent() }}{% endblock %}
-{% block meta_description %}Retrouvez les concerts, animations locales et évènements organisés par la chorale À Travers Chants à Frangy (74270, Haute-Savoie).{% endblock %}
+{% block meta_description %}Retrouvez les concerts récents (2026), collaborations chorales et animations locales de la chorale À Travers Chants à Frangy (74270, Haute-Savoie).{% endblock %}
 
 {% block body %}
 
-	<h1 class="text-center my-4">LES PROCHAINS EVENEMENTS ET CONCERTS</h1>
+	<h1 class="text-center my-4">ÉVÈNEMENTS ET CONCERTS</h1>
+
 	<section class="row m-4 px-4">
-		<div class="photo col-12 col-md-6 col-lg-6 my-4 event">
-			<img src="{{ asset('img/vide-grenier.jpg') }}" alt="affiche vide-grenier">
+		<div class="text col-12 col-md-6 col-lg-6 my-4">
+			<h2 class="text-center">Concert de Noël – 19 décembre 2026</h2>
+			<p class="mx-2 py-2">
+				<strong>Samedi 19 décembre 2026 – Église de Frangy (74270)</strong><br>
+				À l'occasion des fêtes de fin d'année, le chœur mixte <strong>À Travers Chants</strong> de Frangy s'est uni au chœur d'hommes <strong>Lo Chavans</strong> pour un concert de Noël mêlant chants traditionnels et répertoire choral partagé.
+			</p>
 		</div>
 		<div class="text col-12 col-md-6 col-lg-6 my-4">
-			<h2 class="text-center">Prochain Evènement</h2>
-			<p class="mx-2 py-2">Nous y voilà ! Les rayons du soleil se mêlent au parfum des fleurs fraichement écloses...L’humeur est légère et la saison des Brocantes et des Vide-greniers est enfin lancée. Retrouvez nous le 19 Juin!
-											....</p>
-			<p class="mx-2 py-2">Entrée gratuite - 50 exposants - 10€ par emplacement (3 mètres linéaires)
+			<h2 class="text-center">Concert de printemps – 23 avril 2026</h2>
+			<p class="mx-2 py-2">
+				<strong>Jeudi 23 avril 2026 à 20h30 – Église de Frangy (entrée libre)</strong><br>
+				La chorale <strong>À Travers Chants</strong> a participé à une soirée musicale partagée à l'église de Frangy aux côtés du <strong>Jeune Chœur de l'Oise</strong>, confirmant le dynamisme des échanges inter-chorales sur la commune.
 			</p>
 		</div>
 	</section>
+
+	<h2 class="text-center my-4">SOUVENIRS DE CONCERTS &amp; VIE LOCALE</h2>
+
 	<section class="row m-4 px-4">
 		<div class="text col-12 col-md-6 col-lg-6 my-4">
-			<h2 class="text-center">Prochain/Dernier Concert</h2>
-			<p class="mx-2 py-2">Carmina Burana à Frangy Haute Savoie Officiel... la Clé des Usses y était et c'était juste grandioooose! 😍👏🏼👏🏼👏🏼 🎶</p>
-			<p>Article du "<strong><em>dauphiné libéré</em></strong>" :</p>
+			<h3 class="text-center">Concert Carmina Burana à Frangy</h3>
+			<p class="mx-2 py-2">Carmina Burana à Frangy (Haute-Savoie) : un moment musical mémorable partagé avec le public local et salué par la presse régionale.</p>
+			<p class="mx-2">Article du <strong><em>Dauphiné Libéré</em></strong> :</p>
 			<div class="photo col-12 my-4 event">
-				<img src="{{ asset('img/dauphine.jpg') }}" alt="article journal dauphiné libéré">
+				<img src="{{ asset('img/dauphine.jpg') }}" alt="Article du Dauphiné Libéré sur la chorale À Travers Chants à Frangy">
 			</div>
 		</div>
 		<div class="photo col-12 col-md-6 col-lg-6 my-4 event">
-			<img src="{{ asset('img/carmina.jpg') }}" alt="affiche carmina burana">
+			<img src="{{ asset('img/carmina.jpg') }}" alt="Affiche du concert Carmina Burana à Frangy">
+		</div>
+	</section>
+
+	<section class="row m-4 px-4">
+		<div class="photo col-12 col-md-6 col-lg-6 my-4 event">
+			<img src="{{ asset('img/vide-grenier.jpg') }}" alt="Affiche du vide-grenier organisé par la chorale À Travers Chants à Frangy">
+		</div>
+		<div class="text col-12 col-md-6 col-lg-6 my-4">
+			<h3 class="text-center">Animations &amp; vie associative à Frangy</h3>
+			<p class="mx-2 py-2">
+				Tout au long de l'année, l'association participe activement à la vie locale de Frangy et des communes voisines : concerts à l'église, Forum des associations, cérémonies communales et organisations conviviales comme les vide-greniers.
+			</p>
+			<p class="mx-2 py-2">
+				Vous souhaitez être informé des prochains concerts ou proposer une collaboration musicale ? <a href="{{ path('contact_index') }}">Contactez-nous</a>.
+			</p>
 		</div>
 	</section>
 {% endblock %}

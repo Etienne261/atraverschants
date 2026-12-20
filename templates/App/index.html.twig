@@ -64,37 +64,21 @@
 
 	<section class="carte row m-4 px-4">
 		<div class="photo col-12 col-md-6 col-lg-6 my-4">
-			<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4727.540337307316!2d5.928838804760971!3d46.016942930080816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478b7faa64627a35%3A0x61261bb51222695e!2s125%20Rue%20du%20Grand%20Pont%2C%2074270%20Frangy!5e0!3m2!1sfr!2sfr!4v1646161986210!5m2!1sfr!2sfr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+			<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4727.540337307316!2d5.928838804760971!3d46.016942930080816!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478b7faa64627a35%3A0x61261bb51222695e!2s125%20Rue%20du%20Grand%20Pont%2C%2074270%20Frangy!5e0!3m2!1sfr!2sfr!4v1646161986210!5m2!1sfr!2sfr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" title="Plan de Frangy (74270)"></iframe>
 		</div>
-		<div class="photo col-12 col-md-6 col-lg-6 mt-4">
-			<div class="rating">
-				<h2 class="mt-4">
-					<a href="#" class="text-dark">AVIS</a>
-				</h2>
-				<div class="supaviews">
-					<div class="supaviews__gradient"></div>
-					<div class="supaviews__add">
-						<div class="supaview">
-							<form id="review">
-								<fieldset class="supaview__rating">
-									<input type="radio" id="star5" name="rate" value="5"/><label for="star5"></label>
-									<input type="radio" id="star4" name="rate" value="4"/><label for="star4"></label>
-									<input type="radio" id="star3" name="rate" value="3"/><label for="star3"></label>
-									<input type="radio" id="star2" name="rate" value="2"/><label for="star2"></label>
-									<input type="radio" id="star1" name="rate" value="1"/><label for="star1"></label>
-								</fieldset>
-								<div class="supaview__copy">
-									<input type="text" name="name" placeholder="Nom"/>
-									<textarea name="message" placeholder="Message" rows="5"></textarea>
-								</div>
-								<button class="supaview__submit">Soumettre</button>
-							</form>
-						</div>
-					</div>
-					<div class="supaviews__list">
-						<div class="supaview">Ca fait un peu vide...</div>
-					</div>
-				</div>
+		<div class="text col-12 col-md-6 col-lg-6 my-4">
+			<h2 class="text-center my-3">Actualités &amp; Infos pratiques</h2>
+			<p class="mx-2 py-2">
+				Affiliée au mouvement national <strong>À Cœur Joie</strong> (pôle Auvergne-Rhône-Alpes) et dirigée par <strong>Nadine Touchard</strong>, la chorale mixte 4 voix <strong>À Travers Chants</strong> répète chaque <strong>lundi de 20h15 à 22h15</strong> à Frangy (74270).
+			</p>
+			<ul class="mx-2 py-2">
+				<li class="mb-2"><strong>19 décembre 2026</strong> : Concert de Noël à l'église de Frangy en collaboration avec le chœur d'hommes <em>Lo Chavans</em>.</li>
+				<li class="mb-2"><strong>23 avril 2026</strong> : Concert partagé à l'église de Frangy avec le <em>Jeune Chœur de l'Oise</em>.</li>
+			</ul>
+			<div class="d-flex flex-wrap justify-content-around my-3 gap-2">
+				<a class="btn" href="{{ path('app_events') }}">VOIR LES CONCERTS</a>
+				<a class="btn" href="{{ path('app_program') }}">LE RÉPERTOIRE</a>
+				<a class="btn" href="{{ path('contact_index') }}">NOUS CONTACTER</a>
 			</div>
 		</div>
 	</section>

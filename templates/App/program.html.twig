@@ -1,25 +1,29 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Programme et Répertoire Musical – {{ parent() }}{% endblock %}
-{% block meta_description %}Découvrez le programme musical des chœurs adultes et enfants de la chorale À Travers Chants à Frangy : chants classiques, variété française et internationale.{% endblock %}
+{% block meta_description %}Découvrez le répertoire éclectique de la chorale À Travers Chants à Frangy (74270) : chants classiques, sacrés, chants de Noël, Renaissance et variété française et internationale.{% endblock %}
 {% block body %}
-	<h1 class="text-center my-4">DEMANDEZ LE PROGRAMME</h1>
+	<h1 class="text-center my-4">PROGRAMME ET RÉPERTOIRE MUSICAL</h1>
 	<section class="row m-4 px-1 px-lg-4 my-4">
-        <div class="text col-12 col-md-6 col-lg-6 my-4">
-            <h2 class="text-center">Les chefs de choeurs</h2>
-            <h3>présentent leur futur programme respectivement pour les adultes et pour les enfants:</h3>
-            <p class="mx-2 py-2">
-            <strong>Adultes</strong>: une base autour de Gabriel Fauré (dont le Cantique de Jean Racine), accompagnée de variété française et étrangère...
-            (autour de l'eau)
-            </p>
-            <p class="mx-2 py-2">
-            <strong>Enfants</strong>: Le Conte "Emilie Jolie" : chants avec l'harmonie de Frangy, et des chansons autour de l'eau aussi...!
-            </p> 
-        </div>
-        <div class="col-12 col-md-6 col-lg-6 my-4">
+		<div class="text col-12 col-md-6 col-lg-6 my-4">
+			<h2 class="text-center">Un répertoire varié à quatre voix mixtes</h2>
+			<p class="mx-2 py-2">
+				Affiliée au mouvement <strong>À Cœur Joie</strong> et dirigée par <strong>Nadine Touchard</strong>, la chorale <strong>À Travers Chants</strong> de Frangy explore chaque saison un répertoire éclectique adapté aux quatre pupitres (<a href="{{ path('app_soprane') }}">soprano</a>, <a href="{{ path('app_alto') }}">alto</a>, <a href="{{ path('app_tenor') }}">ténor</a> et <a href="{{ path('app_basse') }}">basse</a>) :
+			</p>
+			<ul class="mx-2 py-2">
+				<li><strong>Répertoire classique et sacré</strong> : grandes œuvres chorales et pièces polyphoniques (telles que le <em>Cantique de Jean Racine</em> de Gabriel Fauré, Mozart ou <em>Carmina Burana</em>).</li>
+				<li><strong>Chants traditionnels, Renaissance et chants de Noël</strong> : interprétés notamment lors des concerts de fin d'année à l'église de Frangy.</li>
+				<li><strong>Variété française et internationale</strong> : chansons harmonisées à 4 voix pour des concerts vivants et accessibles à tous les publics.</li>
+				<li><strong>Répertoire jeunesse</strong> : contes musicaux (comme <em>Émilie Jolie</em>) et chants thématiques lors des projets avec le <a href="{{ path('app_children') }}">chœur d'enfants</a> et les ensembles locaux.</li>
+			</ul>
+			<p class="mx-2 py-2">
+				Les répétitions du chœur d'adultes ont lieu le <strong>lundi de 20h15 à 22h15</strong> à Frangy. Pour connaître le programme détaillé de la saison en cours ou assister à une répétition, rendez-vous sur la page <a href="{{ path('contact_index') }}">Contact</a> ou consultez nos <a href="{{ path('app_events') }}">concerts récents</a>.
+			</p>
+		</div>
+		<div class="col-12 col-md-6 col-lg-6 my-4">
 			<div class="photo">
-				<img src="{{ asset('img/eau.jpg') }}" alt="photo pixabay d'une goutte d'eau">
+				<img src="{{ asset('img/eau.jpg') }}" alt="Illustration musicale – répertoire de la chorale À Travers Chants à Frangy">
 			</div>
 		</div>
-	</section> 
-{% endblock %}		
+	</section>
+{% endblock %}
